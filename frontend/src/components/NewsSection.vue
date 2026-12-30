@@ -36,8 +36,9 @@ const formatDate = (dateString) => {
   <section class="section" id="news">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="section-title">WISDOM DISPATCH</h2>
-        <p class="section-subtitle">Latest updates from around the academy</p>
+        <p class="section-eyebrow">WISDOM DISPATCH</p>
+        <h2 class="section-title">Latest from the academy</h2>
+        <p class="section-subtitle">News, milestones and stories from our players and coaches.</p>
       </div>
 
       <div v-if="loading" class="text-center py-5">

@@ -8,29 +8,40 @@ const emitRegister = () => {
 
 <template>
   <section class="hero" id="home">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8 hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-7 hero-content">
           <div class="hero-badge">
-            <i class="fas fa-trophy me-2"></i>Excellence Through Discipline and
-            Teamwork
+            <span class="hero-badge-dot"></span>
+            PLAYER DEVELOPMENT PROGRAM
           </div>
-          <h1>
-            DEVELOPING THE NEXT YEAR GENERATION OF <br />
-            <span>WISDOM ACADEMY FOOTBALL</span>
-          </h1>
-          <p class="hero-subtitle">BUILDING CHAMPIONS ON AND OFF THE FIELD</p>
+          <h1>Build skill.<br /><span>Shape character.</span></h1>
+          <p class="hero-subtitle">
+            A structured football academy helping young players grow with confidence,
+            discipline and purpose.
+          </p>
           <div class="hero-buttons">
             <a
               href="#"
               @click.prevent="emitRegister"
               class="btn btn-hero-primary"
             >
-              <i class="fas fa-user-plus me-2"></i>REGISTER NOW
+              Register to join <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="#news" class="btn btn-hero-outline">
-              <i class="fas fa-play-circle me-2"></i>EXPLORE PROGRAMS
+            <a href="#about" class="btn btn-hero-outline">
+              Explore the academy
             </a>
+          </div>
+        </div>
+        <div class="col-lg-5 hero-visual" aria-hidden="true">
+          <div class="hero-image-frame">
+            <img src="/images/2players.jpg" alt="" />
+            <div class="hero-stat-card">
+              <strong>U10 - U18</strong>
+              <span>Development pathways</span>
+            </div>
           </div>
         </div>
       </div>

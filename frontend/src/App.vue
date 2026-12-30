@@ -62,7 +62,7 @@ onUnmounted(() => {
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-4">
-            <div class="footer-brand">WISDOM ACADEMY FOOTBALL</div>
+            <div class="footer-brand">WISDOM <span>ACADEMY FOOTBALL</span></div>
             <p class="footer-text">
               Building the bridge between raw potential and professional wisdom
               since 2010.

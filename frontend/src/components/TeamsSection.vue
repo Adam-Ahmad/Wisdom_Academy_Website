@@ -25,7 +25,8 @@ const teams = [
   <section class="section teams-section">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="section-title">THE W.A.F ROSTER</h2>
+        <p class="section-eyebrow">PLAYER PATHWAY</p>
+        <h2 class="section-title">Three stages. One standard.</h2>
         <p class="section-subtitle">
           Structured development tiers for every stage of a player's evolution
         </p>

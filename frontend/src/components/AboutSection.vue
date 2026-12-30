@@ -35,8 +35,9 @@ const values = [
   <section class="section" id="about">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="section-title">WHO WE ARE</h2>
-        <p class="section-subtitle">Discover what drives us to excellence</p>
+        <p class="section-eyebrow">WHO WE ARE</p>
+        <h2 class="section-title">Football with a purpose</h2>
+        <p class="section-subtitle">We develop capable players and grounded people through a clear, supportive system.</p>
       </div>
       <div class="row g-4">
         <!-- Mission -->

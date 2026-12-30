@@ -39,14 +39,8 @@ onUnmounted(() => {
   >
     <div class="container">
       <a class="navbar-brand" href="index.html"
-        ><img
-          src="/icons/favicon.ico"
-          alt="W.A.F"
-          width="40"
-          height="40"
-          class="me-2 rounded"
-        />
-        <span class="brand-acronym"> W A F</span>
+        ><img src="/images/Logo.jpeg" alt="Wisdom Academy Football" class="brand-logo" />
+        <span class="brand-copy"><strong>WISDOM</strong><small>ACADEMY FOOTBALL</small></span>
       </a>
       <button class="navbar-toggler" type="button" @click="toggleMenu">
         <span class="navbar-toggler-icon" style="filter: invert(1)"></span>

@@ -63,8 +63,9 @@ const getEventTypeLabel = (type) => {
   <section class="section events-section" id="events">
     <div class="container">
       <div class="text-center mb-5">
-        <h2 class="section-title">UPCOMING EVENTS</h2>
-        <p class="section-subtitle">Join us for training, tournaments, and community events</p>
+        <p class="section-eyebrow">ACADEMY CALENDAR</p>
+        <h2 class="section-title">Upcoming events</h2>
+        <p class="section-subtitle">Training, tournaments and community events to get involved in.</p>
       </div>
 
       <div v-if="loading" class="text-center py-5">
