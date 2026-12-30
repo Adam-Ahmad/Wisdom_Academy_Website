@@ -1,41 +1,73 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
 
-const eventSchema = new mongoose.Schema({
-  title: { type: String, required: true, index: true, trim: true },
-  description: { type: String, trim: true, maxlength: 1000 },
-  date: { type: Date, required: true, index: true },
-  endDate: { type: Date },
-  location: { type: String, trim: true, maxlength: 200 },
-  type: {
-    type: String,
-    enum: ['tournament', 'training', 'camp', 'social'],
-    default: 'training',
-    index: true
-  },
-  isPublic: { type: Boolean, default: true, index: true },
-  image: { type: String, trim: true },
-  maxParticipants: { type: Number, min: 1 },
-  registeredCount: { type: Number, default: 0 },
-  ageGroups: [{
-    type: String,
-    enum: ['U8', 'U10', 'U12', 'U15', 'U16', 'U18', 'Senior']
-  }],
-  organizer: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
-}, {
-  timestamps: true,
-  toJSON: { virtuals: true },
-  toObject: { virtuals: true }
-});
+module.exports = (sequelize) => {
+  const Event = sequelize.define('Event', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
+    title: {
+      type: DataTypes.STRING(150),
+      allowNull: false,
+      trim: true
+    },
+    description: {
+      type: DataTypes.TEXT,
+      trim: true
+    },
+    date: {
+      type: DataTypes.DATEONLY,
+      allowNull: false
+    },
+    endDate: {
+      type: DataTypes.DATEONLY
+    },
+    location: {
+      type: DataTypes.STRING(200),
+      trim: true
+    },
+    type: {
+      type: DataTypes.ENUM('tournament', 'training', 'camp', 'social'),
+      defaultValue: 'training'
+    },
+    isPublic: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true
+    },
+    image: {
+      type: DataTypes.STRING(500),
+      trim: true
+    },
+    maxParticipants: {
+      type: DataTypes.INTEGER,
+      validate: { min: 1 }
+    },
+    registeredCount: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0
+    },
+    ageGroups: {
+      type: DataTypes.ARRAY(DataTypes.STRING(15)),
+      validate: { len: [1, 7] }
+    }
+  }, {
+    tableName: 'events',
+    timestamps: true,
+    indexes: [
+      { fields: ['date'] },
+      { fields: ['is_public'] },
+      { fields: ['type'] }
+    ],
+    instanceMethods: {
+      isUpcoming() {
+        return this.date >= new Date();
+      },
+      hasAvailability() {
+        return this.maxParticipants ? this.registeredCount < this.maxParticipants : true;
+      }
+    }
+  });
 
-// Virtual for checking if event is upcoming
-eventSchema.virtual('isUpcoming').get(function() {
-  return this.date >= new Date();
-});
-
-// Virtual for checking if event has available spots
-eventSchema.virtual('hasAvailability').get(function() {
-  if (!this.maxParticipants) return true;
-  return this.registeredCount < this.maxParticipants;
-});
-
-module.exports = mongoose.model('Event', eventSchema);
+  return Event;
+};

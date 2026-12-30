@@ -1,6 +1,5 @@
 const { body, param, query, validationResult } = require('express-validator');
 
-// Validation result handler
 const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -15,11 +14,10 @@ const handleValidationErrors = (req, res, next) => {
   next();
 };
 
-// Export the handler
-exports.handleValidationErrors = handleValidationErrors;
+module.exports.handleValidationErrors = handleValidationErrors;
 
 // Registration validations
-exports.validateRegistration = [
+module.exports.validateRegistration = [
   body('firstName')
     .trim()
     .notEmpty().withMessage('First name is required')
@@ -38,9 +36,13 @@ exports.validateRegistration = [
       }
       return true;
     }),
+  body('parentName')
+    .trim()
+    .notEmpty().withMessage('Parent/Guardian name is required')
+    .isLength({ min: 2, max: 100 }),
   body('parentEmail')
     .trim()
-    .notEmpty().withMessage('Parent email is required')
+    .notEmpty().withMessage('Parent/Guardian email is required')
     .isEmail().withMessage('Invalid email format')
     .normalizeEmail(),
   body('phone')
@@ -50,36 +52,37 @@ exports.validateRegistration = [
   body('ageGroup')
     .optional()
     .isIn(['U8', 'U10', 'U12', 'U15', 'U16', 'U18', 'Senior']).withMessage('Invalid age group'),
+  body('gender')
+    .optional()
+    .isIn(['male', 'female', 'other']).withMessage('Invalid gender'),
+  body('position')
+    .optional()
+    .isIn(['goalkeeper', 'defender', 'midfielder', 'forward', 'flexible']).withMessage('Invalid position'),
+  body('experience')
+    .optional()
+    .trim()
+    .isLength({ max: 1000 }).withMessage('Experience must be under 1000 characters'),
   body('medicalNotes')
     .optional()
     .trim()
     .isLength({ max: 1000 }).withMessage('Medical notes must be under 1000 characters'),
-  handleValidationErrors
-];
-
-// Login validations
-exports.validateLogin = [
-  body('email')
+  body('emergencyContact')
+    .optional()
     .trim()
-    .notEmpty().withMessage('Email is required')
-    .isEmail().withMessage('Invalid email format')
-    .normalizeEmail(),
-  body('password')
-    .notEmpty().withMessage('Password is required')
-    .isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
+    .isLength({ max: 100 }).withMessage('Emergency contact must be under 100 characters'),
   handleValidationErrors
 ];
 
 // ID param validation
-exports.validateId = [
+module.exports.validateId = [
   param('id')
     .notEmpty().withMessage('ID is required')
-    .matches(/^[0-9a-fA-F]{24}$/).withMessage('Invalid MongoDB ID format'),
+    .isInt().withMessage('Invalid ID format'),
   handleValidationErrors
 ];
 
 // Pagination query validation
-exports.validatePagination = [
+module.exports.validatePagination = [
   query('page')
     .optional()
     .isInt({ min: 1 }).withMessage('Page must be a positive integer'),
@@ -89,8 +92,8 @@ exports.validatePagination = [
   handleValidationErrors
 ];
 
-// News validation
-exports.validateNews = [
+// News validation (for future admin use)
+module.exports.validateNews = [
   body('title')
     .trim()
     .notEmpty().withMessage('Title is required')
@@ -115,8 +118,8 @@ exports.validateNews = [
   handleValidationErrors
 ];
 
-// Event validation
-exports.validateEvent = [
+// Event validation (for future admin use)
+module.exports.validateEvent = [
   body('title')
     .trim()
     .notEmpty().withMessage('Title is required')

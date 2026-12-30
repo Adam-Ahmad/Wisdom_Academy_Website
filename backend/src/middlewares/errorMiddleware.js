@@ -1,32 +1,27 @@
-const errorHandler = (err, req, res, next) => {
-  let error = { ...err };
-  error.message = err.message;
+module.exports = (err, req, res, next) => {
+  console.error('ERROR:', err.stack || err.message);
 
-  error.statusCode = err.statusCode || err.code === 'ENOENT' ? 404 : 500;
-
-  // Mongoose bad ObjectId
-  if (err.name === 'CastError') {
-    const message = 'Resource not found';
-    error = { message, statusCode: 404 };
+  // Sequelize validation errors
+  if (err.name === 'SequelizeValidationError' || err.name === 'SequelizeUniqueConstraintError') {
+    const errors = err.errors.map(e => ({
+      field: e.path,
+      message: e.message
+    }));
+    return res.status(400).json({ success: false, errors });
   }
 
-  // Mongoose duplicate key
-  if (err.code === 11000) {
-    const message = 'Duplicate field value entered';
-    error = { message, statusCode: 400 };
+  // Sequelize foreign key constraint
+  if (err.name === 'SequelizeForeignKeyConstraintError') {
+    return res.status(400).json({ success: false, message: 'Invalid reference', details: err.message });
   }
 
-  // Mongoose validation error
-  if (err.name === 'ValidationError') {
-    const message = Object.values(err.errors).map(val => val.message);
-    error = { message, statusCode: 400 };
-  }
-
-  res.status(error.statusCode || 500).json({
+  // Default error
+  const status = err.status || 500;
+  const message = err.message || 'Internal server error';
+  
+  res.status(status).json({
     success: false,
-    error: error.message || 'Server Error',
+    message,
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
   });
 };
-
-module.exports = errorHandler;

@@ -2165,28 +2165,6 @@ body {
   font-weight: 700;
 }
 
-.results-ticker {
-  background: #fff;
-  border: 0;
-  border-bottom: 1px solid #e8edf5;
-  padding: 14px 0;
-}
-
-.ticker-item {
-  color: #5d6b82;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-}
-
-.ticker-item i {
-  color: var(--accent-gold);
-}
-
-.results-ticker::before,
-.results-ticker::after {
-  background: linear-gradient(to right, #fff, transparent);
-}
-
 .section {
   padding: 96px 0;
 }
@@ -2466,7 +2444,7 @@ footer {
 }
 
 @media print {
-  .navbar, .hero, .results-ticker, .scroll-top, .btn, footer {
+  .navbar, .hero, .scroll-top, .btn, footer {
     display: none !important;
   }
 

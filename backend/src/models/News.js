@@ -1,42 +1,71 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
 const slugify = require('slugify');
 
-const newsSchema = new mongoose.Schema({
-  title: { type: String, required: true, index: true, trim: true },
-  slug: { type: String, unique: true, lowercase: true, index: true },
-  excerpt: { type: String, maxlength: 300 },
-  content: { type: String, required: true },
-  featuredImage: { type: String, trim: true },
-  category: {
-    type: String,
-    enum: ['match', 'announcement', 'academy', 'press'],
-    default: 'announcement',
-    index: true
-  },
-  status: {
-    type: String,
-    enum: ['draft', 'published', 'archived'],
-    default: 'draft',
-    index: true
-  },
-  publishDate: { type: Date, index: true },
-  tags: [{ type: String, trim: true, maxlength: 30 }],
-  author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
-}, {
-  timestamps: true,
-  toJSON: { virtuals: true },
-  toObject: { virtuals: true }
-});
+module.exports = (sequelize) => {
+  const News = sequelize.define('News', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
+    title: {
+      type: DataTypes.STRING(200),
+      allowNull: false,
+      trim: true
+    },
+    slug: {
+      type: DataTypes.STRING(255),
+      unique: true,
+      lowercase: true
+    },
+    excerpt: {
+      type: DataTypes.STRING(300),
+      validate: { len: [0, 300] }
+    },
+    content: {
+      type: DataTypes.TEXT,
+      allowNull: false
+    },
+    featuredImage: {
+      type: DataTypes.STRING(500),
+      trim: true
+    },
+    category: {
+      type: DataTypes.ENUM('match', 'announcement', 'academy', 'press'),
+      defaultValue: 'announcement'
+    },
+    status: {
+      type: DataTypes.ENUM('draft', 'published', 'archived'),
+      defaultValue: 'draft'
+    },
+    publishDate: {
+      type: DataTypes.DATE
+    },
+    tags: {
+      type: DataTypes.ARRAY(DataTypes.STRING(30)),
+      defaultValue: []
+    }
+  }, {
+    tableName: 'news',
+    timestamps: true,
+    hooks: {
+      beforeSave: (news) => {
+        if (news.changed('title') && !news.slug) {
+          news.slug = slugify(news.title, { lower: true, strict: true }) + '-' + Date.now().toString(36);
+        }
+        if (news.status === 'published' && !news.publishDate) {
+          news.publishDate = new Date();
+        }
+      }
+    },
+    indexes: [
+      { fields: ['title'] },
+      { fields: ['slug'] },
+      { fields: ['category'] },
+      { fields: ['status'] },
+      { fields: ['publish_date'] }
+    ]
+  });
 
-// Generate slug from title before saving
-newsSchema.pre('save', function(next) {
-  if (this.isModified('title')) {
-    this.slug = slugify(this.title, { lower: true, strict: true }) + '-' + Date.now().toString(36);
-  }
-  if (this.status === 'published' && !this.publishDate) {
-    this.publishDate = new Date();
-  }
-  next();
-});
-
-module.exports = mongoose.model('News', newsSchema);
+  return News;
+};
