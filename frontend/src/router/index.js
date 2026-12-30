@@ -1,16 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import App from '../App.vue'
+import HomeView from '../components/HomeView.vue'
 import JoinPage from '../views/JoinPage.vue'
 
 const routes = [
-  {
-    path: '/',
-    component: App,
-    children: [
-      { path: '', name: 'Home', component: () => import('../components/HomeView.vue') },
-      { path: 'join', name: 'Join', component: JoinPage }
-    ]
-  }
+  { path: '/', name: 'Home', component: HomeView },
+  { path: '/join', name: 'Join', component: JoinPage },
+  { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
 const router = createRouter({

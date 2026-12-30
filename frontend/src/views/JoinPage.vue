@@ -1,7 +1,11 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import { api } from '../services/api';
 import Navbar from '../components/Navbar.vue';
+import FooterSection from '../components/FooterSection.vue';
+
+const router = useRouter();
 
 const loading = ref(false);
 const errorMsg = ref("");
@@ -189,7 +193,7 @@ const selectAgeGroup = (val) => {
 
 <template>
   <div class="join-page">
-    <Navbar @open-register="() => {}" />
+    <Navbar :always-solid="true" />
     
     <main class="join-main">
       <div class="container">
@@ -214,8 +218,11 @@ const selectAgeGroup = (val) => {
                   We have received your academy application. Our performance coaching staff 
                   will review the details and reach out within 5-7 business days.
                 </p>
-                <button class="btn btn-primary btn-lg mt-4" @click="resetForm">
+                <button class="btn btn-primary btn-lg mt-4" @click="router.push('/')">
                   <i class="fas fa-home me-2"></i>RETURN TO HOMEPAGE
+                </button>
+                <button class="btn btn-outline-academy mt-4 ms-2" @click="resetForm">
+                  Register Another Player
                 </button>
               </div>
 
@@ -465,26 +472,7 @@ const selectAgeGroup = (val) => {
       </div>
     </main>
 
-    <footer class="join-footer">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-4">
-            <div class="footer-brand">WISDOM <span>ACADEMY FOOTBALL</span></div>
-            <p class="footer-text">
-              Building the bridge between raw potential and professional wisdom since 2010.
-            </p>
-          </div>
-          <div class="col-lg-8 text-lg-end">
-            <div class="social-links justify-content-lg-end">
-              <a href="https://www.instagram.com/wisdomacademyfootball?utm_source=qr&igsh=MWV5YWVycTRiZXd6OQ==" target="_blank"><i class="fab fa-instagram"></i></a>
-              <a href="https://www.facebook.com/profile.php?id=61550477043964" target="_blank"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://wa.me/+256785853463" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p class="mb-0 mt-2 small text-muted">&copy; 2026 WISDOM ACADEMY FOOTBALL. ALL RIGHTS RESERVED.</p>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <FooterSection />
   </div>
 </template>
 
@@ -493,11 +481,12 @@ const selectAgeGroup = (val) => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--surface-secondary);
 }
 
 .join-main {
   flex: 1;
-  padding: var(--space-12) 0 var(--space-8);
+  padding: 7.5rem 0 var(--space-12);
 }
 
 .join-card {
@@ -694,49 +683,10 @@ const selectAgeGroup = (val) => {
   color: var(--text-secondary) !important;
 }
 
-.join-footer {
-  background: var(--primary-navy);
-  color: var(--white);
-  padding: var(--space-8) 0;
-  margin-top: auto;
-}
-
-.join-footer .footer-brand {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--font-black);
-  margin-bottom: var(--space-3);
-}
-
-.join-footer .footer-text {
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: var(--space-3);
-}
-
-.join-footer .social-links a {
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  font-size: var(--text-lg);
-  transition: all var(--transition-base);
-}
-
-.join-footer .social-links a:hover {
-  background: var(--accent-gold);
-  color: var(--primary-navy);
-  transform: translateY(-3px) rotate(5deg);
-  box-shadow: var(--shadow-gold);
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .join-main {
-    padding: var(--space-8) 0 var(--space-6);
+    padding: 6.5rem 0 var(--space-8);
   }
   
   .join-card {
