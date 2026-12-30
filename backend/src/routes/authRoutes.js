@@ -1,12 +1,9 @@
 const express = require('express');
-const { body } = require('express-validator');
+const { validateLogin } = require('../middlewares/validationMiddleware');
 const { login } = require('../controllers/authController');
 
 const router = express.Router();
 
-router.post('/login', [
-  body('email').isEmail().normalizeEmail(),
-  body('password').isLength({ min: 6 })
-], login);
+router.post('/login', validateLogin, login);
 
 module.exports = router;
