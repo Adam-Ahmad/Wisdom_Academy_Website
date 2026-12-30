@@ -6,6 +6,7 @@ import ResultsTicker from "./components/ResultsTicker.vue";
 import AboutSection from "./components/AboutSection.vue";
 import TeamsSection from "./components/TeamsSection.vue";
 import NewsSection from "./components/NewsSection.vue";
+import EventsSection from "./components/EventsSection.vue";
 import PartnersSection from "./components/PartnersSection.vue";
 import ContactSection from "./components/ContactSection.vue";
 import RegistrationForm from "./components/RegistrationForm.vue";
@@ -54,6 +55,7 @@ onUnmounted(() => {
     <AboutSection id="about" />
     <TeamsSection />
     <NewsSection id="news" />
+    <EventsSection id="events" />
     <PartnersSection />
     <ContactSection />
     <footer>

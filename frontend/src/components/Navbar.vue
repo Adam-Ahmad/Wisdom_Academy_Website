@@ -63,7 +63,7 @@ onUnmounted(() => {
             <a class="nav-link" href="#news" @click="closeMenu">NEWS</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#news" @click="closeMenu">EVENTS</a>
+            <a class="nav-link" href="#events" @click="closeMenu">EVENTS</a>
           </li>
           <li class="nav-item">
             <a class="nav-link btn-join" href="#" @click.prevent="emitRegister"
